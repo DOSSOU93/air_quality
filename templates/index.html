@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ZedX</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Couleurs personnalisées */
+    :root {
+      --bleu-ciel: #E6F0FA;
+      --bleu-fonce: #1E293B;
+      --vert-sante: #22C55E;
+      --jaune-alerte: #FBBF24;
+      --rouge-alerte: #EF4444;
+      --gris-doux: #64748B;
+      --fond-clair: #F8FAFC;
+    }
+  </style>
+</head>
+<body class="bg-[var(--bleu-ciel)] text-[var(--bleu-fonce)] min-h-screen flex flex-col">
+
+  <!-- Navbar -->
+  <nav class="shadow" style="background-color: var(--bleu-fonce); color: white;">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+      <a href="/" class="flex items-center space-x-3 hover:text-[var(--vert-sante)] transition-colors font-bold">
+        <img src="/static/img/logo.jpg" alt="Logo ZedX" class="h-8 w-auto" />
+        <span class="text-2xl tracking-tight select-none">ZedX</span>
+      </a>
+      <div class="space-x-6 text-lg">
+        <a href="/" class="hover:text-[var(--vert-sante)] font-semibold transition">Accueil</a>
+        <a href="/predictions" class="hover:text-[var(--vert-sante)] font-semibold transition">Prédictions</a>
+        <a href="/sante" class="hover:text-[var(--vert-sante)] font-semibold"
+          >Carte</a
+        >
+        <a href="/conseil" class="hover:text-[var(--vert-sante)] font-semibold transition">Conseils</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="py-12 px-4 max-w-screen-xl mx-auto text-center lg:py-20">
+    <h1 class="mb-6 text-4xl font-extrabold tracking-tight leading-tight md:text-5xl lg:text-6xl">
+      <span class="underline underline-offset-4 decoration-8" style="text-decoration-color: var(--vert-sante);">
+        Surveillez
+      </span> la qualité de l’air pour un environnement sain
+    </h1>
+    <p class="mb-8 text-lg font-normal text-[var(--gris-doux)] lg:text-xl sm:px-16 lg:px-48">
+      ZedX vous fournit des données précises et en temps réel sur la pollution atmosphérique, vous aidant à mieux comprendre
+      et protéger votre environnement.
+    </p>
+
+    <a href="/predictions" class="inline-block bg-[var(--vert-sante)] hover:bg-green-600 text-white font-semibold px-8 py-3 rounded-lg transition">
+      Voir les Prédictions
+    </a>
+  </section>
+
+  <!-- Stats Section -->
+  <section class="py-16 max-w-7xl mx-auto px-6 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-10 text-center">
+    <div>
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="var(--vert-sante)" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mx-auto w-12 h-12 mb-3">
+        <path d="M20 17.58A5.002 5.002 0 0 0 16 9h-1.26A8 8 0 1 0 4 16.25"></path>
+        <path d="M16 17H6a4 4 0 0 1 0-8h.26"></path>
+      </svg>
+      <div class="text-4xl font-bold text-[var(--vert-sante)]">+95%</div>
+      <p class="mt-1 text-[var(--gris-doux)]">Précision des prévisions</p>
+    </div>
+    <div>
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="var(--vert-sante)" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mx-auto w-12 h-12 mb-3">
+        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 1 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+      </svg>
+      <div class="text-4xl font-bold text-[var(--vert-sante)]">-40%</div>
+      <p class="mt-1 text-[var(--gris-doux)]">Réduction des risques sanitaires</p>
+    </div>
+    <div>
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="var(--vert-sante)" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mx-auto w-12 h-12 mb-3">
+        <path d="M17 2l4 4-9 9-4-4 9-9z"></path>
+        <path d="M7 8l-5 5v4h4l5-5"></path>
+        <path d="M9 11l2 2"></path>
+      </svg>
+      <div class="text-4xl font-bold text-[var(--vert-sante)]">Temps réel</div>
+      <p class="mt-1 text-[var(--gris-doux)]">Surveillance continue de la pollution</p>
+    </div>
+    <div>
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="var(--vert-sante)" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mx-auto w-12 h-12 mb-3">
+        <polygon points="12 2 15 9 22 9 17 14 19 21 12 17 5 21 7 14 2 9 9 9"></polygon>
+      </svg>
+      <div class="text-4xl font-bold text-[var(--vert-sante)]">100%</div>
+      <p class="mt-1 text-[var(--gris-doux)]">Satisfaction des collectivités locales</p>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="bg-[var(--fond-clair)] py-16">
+    <div class="max-w-7xl mx-auto px-6">
+      <h2 class="text-3xl font-bold text-[var(--bleu-fonce)] mb-10 text-center lg:text-4xl">
+        Notre plateforme vous propose
+      </h2>
+
+      <div class="grid gap-10 lg:grid-cols-3">
+        <article class="bg-white p-8 rounded-xl shadow hover:shadow-xl transition-shadow duration-300">
+          <div class="w-12 h-12 bg-[var(--vert-sante)] rounded-lg flex items-center justify-center mx-auto mb-6">
+            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+            </svg>
+          </div>
+          <h3 class="text-xl font-semibold text-[var(--bleu-fonce)] mb-2 text-center">Prédictions de pollution</h3>
+          <p class="text-[var(--gris-doux)] text-center">
+            Anticipez les niveaux de PM2.5, PM10, CO, O3, et SO2 grâce à nos modèles avancés de prévision.
+          </p>
+        </article>
+
+        <article class="bg-white p-8 rounded-xl shadow hover:shadow-xl transition-shadow duration-300">
+          <div class="w-12 h-12 bg-[#3B82F6] rounded-lg flex items-center justify-center mx-auto mb-6">
+            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 17l3 3L17 7" />
+            </svg>
+          </div>
+          <h3 class="text-xl font-semibold text-[var(--bleu-fonce)] mb-2 text-center">Données en temps réel</h3>
+          <p class="text-[var(--gris-doux)] text-center">
+            Suivez en direct la qualité de l’air dans votre ville ou région grâce à nos capteurs et satellites.
+          </p>
+        </article>
+
+        <article class="bg-white p-8 rounded-xl shadow hover:shadow-xl transition-shadow duration-300">
+          <div class="w-12 h-12 bg-[var(--rouge-alerte)] rounded-lg flex items-center justify-center mx-auto mb-6">
+            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12l5 5L20 7" />
+            </svg>
+          </div>
+          <h3 class="text-xl font-semibold text-[var(--bleu-fonce)] mb-2 text-center">Alertes personnalisées</h3>
+          <p class="text-[var(--gris-doux)] text-center">
+            Recevez des notifications en cas de pics de pollution pour protéger votre santé et celle de vos proches.
+          </p>
+        </article>
+
+        <article class="bg-white p-8 rounded-xl shadow hover:shadow-xl transition-shadow duration-300">
+          <div class="w-12 h-12 bg-[var(--jaune-alerte)] rounded-lg flex items-center justify-center mx-auto mb-6">
+            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v4m0 0l3 3m-3-3l-3 3" />
+            </svg>
+          </div>
+          <h3 class="text-xl font-semibold text-[var(--bleu-fonce)] mb-2 text-center">Visualisation interactive</h3>
+          <p class="text-[var(--gris-doux)] text-center">
+            Explorez des cartes et graphiques dynamiques pour comprendre l’évolution de la pollution dans votre environnement.
+          </p>
+        </article>
+
+        <article class="bg-white p-8 rounded-xl shadow hover:shadow-xl transition-shadow duration-300">
+          <div class="w-12 h-12 bg-[#8B5CF6] rounded-lg flex items-center justify-center mx-auto mb-6">
+            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12l5 5L20 7" />
+            </svg>
+          </div>
+          <h3 class="text-xl font-semibold text-[var(--bleu-fonce)] mb-2 text-center">Analyse des tendances</h3>
+          <p class="text-[var(--gris-doux)] text-center">
+            Suivez les tendances historiques et saisonnières de la pollution pour mieux planifier les actions à venir.
+          </p>
+        </article>
+
+        <article class="bg-white p-8 rounded-xl shadow hover:shadow-xl transition-shadow duration-300">
+          <div class="w-12 h-12 bg-[#14B8A6] rounded-lg flex items-center justify-center mx-auto mb-6">
+            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 19L9 9l-4 4" />
+            </svg>
+          </div>
+          <h3 class="text-xl font-semibold text-[var(--bleu-fonce)] mb-2 text-center">Recommandations santé</h3>
+          <p class="text-[var(--gris-doux)] text-center">
+            Bénéficiez de conseils pour limiter votre exposition aux polluants et améliorer la qualité de vie.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Team Section -->
+  <section class="bg-[var(--bleu-ciel)] py-24">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8 xl:grid xl:grid-cols-3 xl:gap-20">
+      <div class="max-w-xl">
+        <h2 class="text-3xl font-semibold tracking-tight text-[var(--bleu-fonce)] sm:text-4xl">
+          À propos de l'équipe
+        </h2>
+        <p class="mt-6 text-lg leading-8 text-[var(--gris-doux)]">
+          Nous sommes une équipe dynamique et passionnée, animée par l'envie d'innover et de dépasser les attentes.
+          Grâce à notre expertise et notre engagement, nous offrons des solutions sur mesure et des résultats
+          exceptionnels à nos clients.
+        </p>
+      </div>
+      <ul role="list" class="mt-12 grid gap-x-8 gap-y-12 sm:grid-cols-2 sm:gap-y-16 xl:col-span-2">
+        <li>
+          <div class="flex items-center gap-x-6">
+            <img class="w-16 h-16 rounded-full object-cover" src="/static/img/d.jpg" alt="Dossou Messan AMEGNAN" />
+            <div>
+              <h3 class="text-base font-semibold tracking-tight text-[var(--bleu-fonce)]">
+                 Messan Amagna DOSSOU
+              </h3>
+              <p class="text-sm font-semibold text-[var(--vert-sante)] flex items-center gap-2">
+                <img src="https://flagcdn.com/tg.svg" class="w-6 h-4 rounded-sm" alt="Togo" /> TOGO
+              </p>
+            </div>
+          </div>
+        </li>
+        <li>
+          <div class="flex items-center gap-x-6">
+            <img class="w-16 h-16 rounded-full object-cover" src="/static/img/ek.jpeg" alt="Koffi Evano KOUAKOU" />
+            <div>
+              <h3 class="text-base font-semibold tracking-tight text-[var(--bleu-fonce)]">
+                Koffi Evano KOUAKOU
+              </h3>
+              <p class="text-sm font-semibold text-[var(--vert-sante)] flex items-center gap-2">
+                <img src="https://flagcdn.com/ci.svg" class="w-6 h-4 rounded-sm" alt="Côte d'Ivoire" /> CÔTE D'IVOIRE
+              </p>
+            </div>
+          </div>
+        </li>
+        <li>
+          <div class="flex items-center gap-x-6">
+            <img class="w-16 h-16 rounded-full object-cover" src="/static/img/z.jpeg" alt="Zayed Dia Rachid C.A KONATE" />
+            <div>
+              <h3 class="text-base font-semibold tracking-tight text-[var(--bleu-fonce)]">
+                Zayed Dia Rachid C.A KONATE
+              </h3>
+              <p class="text-sm font-semibold text-[var(--vert-sante)] flex items-center gap-2">
+                <img src="https://flagcdn.com/bf.svg" class="w-6 h-4 rounded-sm" alt="Burkina Faso" /> BURKINA FASO
+                <img src="https://flagcdn.com/ne.svg" class="w-6 h-4 rounded-sm ml-3" alt="Niger" /> NIGER
+              </p>
+            </div>
+          </div>
+        </li>
+        <li>
+          <div class="flex items-center gap-x-6">
+            <img class="w-16 h-16 rounded-full object-cover" src="/static/img/md.jpeg" alt="Mouhamadou DIAMANKA" />
+            <div>
+              <h3 class="text-base font-semibold tracking-tight text-[var(--bleu-fonce)]">
+                Mouhamadou DIAMANKA
+              </h3>
+              <p class="text-sm font-semibold text-[var(--vert-sante)] flex items-center gap-2">
+                <img src="https://flagcdn.com/sn.svg" class="w-6 h-4 rounded-sm" alt="Sénégal" /> SÉNÉGAL
+              </p>
+            </div>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-[var(--bleu-fonce)] text-white text-center py-6 mt-auto">
+    &copy; 2025 ZedX. Tous droits réservés.
+  </footer>
+
+</body>
+</html>

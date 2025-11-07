@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>ZedX - Carte AQI avec filtre & graphes</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Leaflet CSS -->
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet/dist/leaflet.css"
+  />
+  <style>
+    :root {
+      --bleu-fonce: #1e293b;
+      --vert-sante: #22c55e;
+      --jaune-alerte: #fbbf24;
+      --rouge-alerte: #ef4444;
+      --marron-sombre: #7c2d12;
+      --gris-doux: #64748b;
+    }
+    #map {
+      height: calc(100vh - 64px); /* navbar height 64px */
+    }
+    .legend {
+      position: absolute;
+      bottom: 20px;
+      left: 10px;
+      background: white;
+      padding: 16px;
+      font-size: 16px;
+      line-height: 1.8em;
+      box-shadow: 0 0 15px rgba(0, 0, 0, 0.2);
+      border-radius: 8px;
+      z-index: 1000;
+    }
+    .legend span {
+      display: inline-block;
+      width: 16px;
+      height: 16px;
+      margin-right: 8px;
+      vertical-align: middle;
+    }
+    /* Style du filtre Leaflet */
+    .leaflet-control-layers {
+      background: white;
+      padding: 10px 14px;
+      border-radius: 8px;
+      box-shadow: 0 0 15px rgba(0, 0, 0, 0.2);
+      font-size: 14px;
+      color: var(--bleu-fonce);
+      max-width: 260px;
+    }
+    .leaflet-control-layers label {
+      display: block;
+      margin-bottom: 6px;
+      cursor: pointer;
+    }
+    .leaflet-control-layers select {
+      width: 100%;
+      padding: 6px;
+      font-size: 14px;
+      border-radius: 4px;
+      border: 1px solid #ccc;
+      box-sizing: border-box;
+    }
+  </style>
+</head>
+<body class="bg-white">
+
+  <!-- Navbar -->
+  <nav class="bg-[var(--bleu-fonce)] text-white shadow">
+    <div
+      class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center"
+    >
+      <a
+        href="/"
+        class="flex items-center space-x-3 font-bold hover:text-[var(--vert-sante)]"
+      >
+        <img src="/static/img/logo.jpg" alt="Logo ZedX" class="h-8 w-auto" />
+        <span class="text-2xl">ZedX</span>
+      </a>
+      <div class="space-x-6 text-lg">
+        <a href="/" class="hover:text-[var(--vert-sante)] font-semibold"
+          >Accueil</a
+        >
+        <a
+          href="/predictions"
+          class="hover:text-[var(--vert-sante)] font-semibold"
+          >Prédictions</a
+        >
+        
+        <a href="/sante" class="hover:text-[var(--vert-sante)] font-semibold"
+          >Carte</a
+        >
+        <a href="/conseil" class="hover:text-[var(--vert-sante)] font-semibold"
+          >Conseils</a
+        >
+      </div>
+    </div>
+  </nav>
+
+  <!-- Carte -->
+  <div id="map"></div>
+
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <script>
+    const map = L.map("map").setView([10, 0], 5);
+
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      attribution: "© OpenStreetMap contributors",
+    }).addTo(map);
+
+    function getAQIColor(aqi) {
+      return aqi <= 50
+        ? "rgba(34,197,94,0.7)" // vert, opacity 0.7
+        : aqi <= 100
+        ? "rgba(250,204,21,0.7)" // jaune
+        : aqi <= 150
+        ? "rgba(249,115,22,0.7)" // orange
+        : aqi <= 200
+        ? "rgba(239,68,68,0.7)" // rouge
+        : "rgba(124,45,18,0.7)"; // marron foncé
+    }
+
+    function getAQILevel(aqi) {
+      return aqi <= 50
+        ? "Bon"
+        : aqi <= 100
+        ? "Modéré"
+        : aqi <= 150
+        ? "Mauvais"
+        : aqi <= 200
+        ? "Très mauvais"
+        : "Dangereux";
+    }
+
+    function generateRandomPollutionData() {
+      return {
+        PM25: (Math.random() * 200).toFixed(1),
+        PM10: (Math.random() * 150).toFixed(1),
+        CO: (Math.random() * 10).toFixed(2),
+        O3: (Math.random() * 120).toFixed(1),
+        SO2: (Math.random() * 50).toFixed(1),
+      };
+    }
+
+    // const stations = [
+    //   { name: "Lomé (Togo)", lat: 6.13, lng: 1.22, aqi: 45 },
+    //   { name: "Sokodé (Togo)", lat: 8.98, lng: 1.13, aqi: 102 },
+    //   { name: "Kara (Togo)", lat: 9.55, lng: 1.20, aqi: 170 },
+    //   { name: "Dapaong (Togo)", lat: 10.86, lng: 0.20, aqi: 210 },
+    //   { name: "Dakar (Sénégal)", lat: 14.67, lng: -17.44, aqi: 75 },
+    //   { name: "Abidjan (Côte d'Ivoire)", lat: 5.36, lng: -4.01, aqi: 120 },
+    //   { name: "Niamey (Niger)", lat: 13.52, lng: 2.12, aqi: 85 },
+    // ];
+const stations = [];
+
+function getRandomLatLng(country) {
+  switch (country) {
+    case "Togo":
+      // lat ~ 6 à 11, lng ~ 0 à 1.5
+      return [
+        6 + Math.random() * 5,
+        Math.random() * 1.5
+      ];
+    case "Sénégal":
+      // lat ~ 12 à 16, lng ~ -18 à -14
+      return [
+        12 + Math.random() * 4,
+        -18 + Math.random() * 4
+      ];
+    case "Côte d'Ivoire":
+      // lat ~ 4 à 8, lng ~ -7 à -3
+      return [
+        4 + Math.random() * 4,
+        -7 + Math.random() * 4
+      ];
+    case "Niger":
+      // lat ~ 11 à 16, lng ~ 0 à 5
+      return [
+        11 + Math.random() * 5,
+        Math.random() * 5
+      ];
+  }
+  return [0,0];
+}
+
+const countries = [
+  { name: "Togo", count: 40 },
+  { name: "Sénégal", count: 20 },
+  { name: "Côte d'Ivoire", count: 20 },
+  { name: "Niger", count: 20 },
+];
+
+for (const country of countries) {
+  for (let i = 0; i < country.count; i++) {
+    const [lat, lng] = getRandomLatLng(country.name);
+    stations.push({
+      name: `${country.name} station ${i + 1}`,
+      lat,
+      lng,
+      aqi: Math.floor(Math.random() * 301), // AQI entre 0 et 300
+    });
+  }
+}
+
+    let markers = [];
+
+    function addMarkers(filteredStations) {
+      markers.forEach((m) => map.removeLayer(m));
+      markers = [];
+
+      filteredStations.forEach((station) => {
+        const color = getAQIColor(station.aqi);
+        const level = getAQILevel(station.aqi);
+
+        const marker = L.circleMarker([station.lat, station.lng], {
+          radius: 10,
+          fillColor: color,
+          color: "#000",
+          weight: 1,
+          opacity: 1,
+          fillOpacity: 0.7,
+        }).addTo(map);
+
+        marker.on("click", () => {
+          const pollData = generateRandomPollutionData();
+          const popupContent = `
+            <div style="width: 280px;">
+              <h3><strong>${station.name}</strong></h3>
+              <p>AQI: ${station.aqi} — Niveau: <strong>${level}</strong></p>
+              <canvas id="chart-${station.name.replace(/\s+/g, '')}" width="280" height="180"></canvas>
+            </div>
+          `;
+          marker.bindPopup(popupContent).openPopup();
+
+          setTimeout(() => {
+            const ctx = document
+              .getElementById(`chart-${station.name.replace(/\s+/g, "")}`)
+              .getContext("2d");
+            new Chart(ctx, {
+              type: "bar",
+              data: {
+                labels: ["PM2.5", "PM10", "CO", "O3", "SO2"],
+                datasets: [
+                  {
+                    label: "Concentration",
+                    data: [
+                      pollData.PM25,
+                      pollData.PM10,
+                      pollData.CO,
+                      pollData.O3,
+                      pollData.SO2,
+                    ],
+                    backgroundColor: [
+                      "#ff6384",
+                      "#36a2eb",
+                      "#ffce56",
+                      "#4bc0c0",
+                      "#9966ff",
+                    ],
+                  },
+                ],
+              },
+              options: {
+                responsive: false,
+                scales: {
+                  y: {
+                    beginAtZero: true,
+                  },
+                },
+              },
+            });
+          }, 10);
+        });
+
+        markers.push(marker);
+      });
+    }
+
+    function filterStations() {
+      const select = document.getElementById("aqiFilter");
+      const selectedLevels = [...select.selectedOptions].map((opt) => opt.value);
+      const filtered = stations.filter((station) =>
+        selectedLevels.includes(getAQILevel(station.aqi))
+      );
+      addMarkers(filtered);
+    }
+
+    // Créer un contrôle Leaflet personnalisé pour le filtre AQI
+    const AQIFilterControl = L.Control.extend({
+      onAdd: function (map) {
+        const container = L.DomUtil.create("div", "leaflet-control-layers");
+        container.innerHTML = `
+          <label for="aqiFilter" class="font-semibold">Filtrer par niveau AQI :</label>
+          <select id="aqiFilter" multiple size="5" title="Ctrl + clic pour multi-sélection">
+            <option value="Bon" selected>Bon</option>
+            <option value="Modéré" selected>Modéré</option>
+            <option value="Mauvais" selected>Mauvais</option>
+            <option value="Très mauvais" selected>Très mauvais</option>
+            <option value="Dangereux" selected>Dangereux</option>
+          </select>
+        `;
+
+        // Empêcher la propagation des événements de la boîte au clic pour éviter que la carte ne bouge
+        L.DomEvent.disableClickPropagation(container);
+        L.DomEvent.disableScrollPropagation(container);
+
+        return container;
+      },
+      onRemove: function (map) {
+        // Rien à faire ici
+      },
+    });
+
+    const aqiFilterControl = new AQIFilterControl({ position: "topright" });
+    aqiFilterControl.addTo(map);
+
+    // Attacher l'event listener après que le contrôle est ajouté au DOM
+    setTimeout(() => {
+      document
+        .getElementById("aqiFilter")
+        .addEventListener("change", filterStations);
+      filterStations(); // initial
+    }, 100);
+
+    // Légende
+    const legend = L.control({ position: "bottomleft" });
+    legend.onAdd = function (map) {
+      const div = L.DomUtil.create("div", "legend");
+      const levels = ["Bon", "Modéré", "Mauvais", "Très mauvais", "Dangereux"];
+      const colors = [
+        "rgba(34,197,94,0.7)",
+        "rgba(250,204,21,0.7)",
+        "rgba(249,115,22,0.7)",
+        "rgba(239,68,68,0.7)",
+        "rgba(124,45,18,0.7)",
+      ];
+
+      div.innerHTML += "<strong>Qualité de l'air</strong><br>";
+      for (let i = 0; i < levels.length; i++) {
+        div.innerHTML += `<span style="background:${colors[i]}"></span>${levels[i]}<br>`;
+      }
+      return div;
+    };
+    legend.addTo(map);
+  </script>
+</body>
+</html>

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <title>ZedX - Conseils Qualité de l'air</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    /* Couleurs personnalisées */
+    :root {
+      --bleu-ciel: #E6F0FA;
+      --bleu-fonce: #1E293B;
+      --vert-sante: #22C55E;
+      --jaune-alerte: #FBBF24;
+      --orange-alerte: #F97316;
+      --rouge-alerte: #EF4444;
+      --brun-fonce: #7c2d12;
+      --gris-doux: #64748B;
+      --fond-clair: #F8FAFC;
+    }
+    .bg-bleu-fonce { background-color: var(--bleu-fonce); }
+    .text-vert-sante { color: var(--vert-sante); }
+    .hover\:text-vert-sante:hover { color: var(--vert-sante); }
+    .bg-fond-clair { background-color: var(--fond-clair); }
+  </style>
+</head>
+<body class="bg-fond-clair min-h-screen flex flex-col">
+
+  <!-- Navbar -->
+  <nav class="shadow bg-bleu-fonce text-white">
+    <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
+      <a href="/" class="flex items-center space-x-3 hover:text-vert-sante transition-colors font-bold">
+        <img src="/static/img/logo.jpg" alt="Logo ZedX" class="h-8 w-auto" />
+        <span class="text-2xl tracking-tight">ZedX</span>
+      </a>
+
+      <div class="space-x-6 text-lg">
+        <a href="/" class="font-semibold hover:text-vert-sante transition-colors">Accueil</a>
+        <a href="/predictions" class="font-semibold hover:text-vert-sante transition-colors">Prédictions</a>
+        <a href="/sante" class="hover:text-[var(--vert-sante)] font-semibold transition">Carte</a>
+
+        <a href="/conseils" class="font-semibold hover:text-vert-sante transition-colors">Conseils</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Contenu principal -->
+  <main class="flex-grow max-w-4xl mx-auto px-6 py-10">
+    <h1 class="text-3xl font-bold text-bleu-fonce mb-8 text-center">Conseils sanitaires</h1>
+
+    <!-- Bandeau d'alerte AQI -->
+    <div id="alertBanner" class="hidden rounded-md p-4 mb-8 flex items-center space-x-3 text-white font-semibold"></div>
+
+    <!-- Conseils -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-semibold text-bleu-fonce mb-6">Conseils sanitaires</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <article class="bg-white p-6 rounded-lg shadow hover:shadow-lg transition-shadow flex items-start space-x-4">
+          <svg class="w-8 h-8 text-vert-sante flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+          <p>Évitez les activités physiques intenses en extérieur lorsque la pollution est élevée.</p>
+        </article>
+        <article class="bg-white p-6 rounded-lg shadow hover:shadow-lg transition-shadow flex items-start space-x-4">
+          <svg class="w-8 h-8 text-vert-sante flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <p>Portez un masque anti-pollution dans les zones très polluées.</p>
+        </article>
+        <article class="bg-white p-6 rounded-lg shadow hover:shadow-lg transition-shadow flex items-start space-x-4">
+          <svg class="w-8 h-8 text-vert-sante flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+          <p>Aérez votre domicile tôt le matin ou tard le soir pour éviter les pics de pollution.</p>
+        </article>
+        <article class="bg-white p-6 rounded-lg shadow hover:shadow-lg transition-shadow flex items-start space-x-4">
+          <svg class="w-8 h-8 text-vert-sante flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 19l7-7-7-7"/></svg>
+          <p>Consommez davantage d'aliments riches en antioxydants (fruits, légumes).</p>
+        </article>
+        <article class="bg-white p-6 rounded-lg shadow hover:shadow-lg transition-shadow flex items-start space-x-4">
+          <svg class="w-8 h-8 text-vert-sante flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 12c2 0 4 1 4 4"/></svg>
+          <p>Surveillez la qualité de l’air locale grâce à des applications ou sites spécialisés.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Contacts utiles -->
+    <section>
+      <h2 class="text-2xl font-semibold text-bleu-fonce mb-6">Contacts utiles</h2>
+      <div class="space-y-4">
+        <div class="bg-white p-5 rounded-lg shadow flex items-center space-x-4">
+          <svg class="w-6 h-6 text-bleu-fonce flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10h1l2 3h10l2-3h1"/></svg>
+          <span>Service Santé Environnement : <strong>0800 123 456</strong></span>
+        </div>
+        <div class="bg-white p-5 rounded-lg shadow flex items-center space-x-4">
+          <svg class="w-6 h-6 text-bleu-fonce flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 20h9"/></svg>
+          <span>Centre Anti-Pollution : <strong>0800 654 321</strong></span>
+        </div>
+        <div class="bg-white p-5 rounded-lg shadow flex items-center space-x-4">
+          <svg class="w-6 h-6 text-bleu-fonce flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14"/></svg>
+          <span>Urgences Médicales : <strong>15</strong></span>
+        </div>
+        <a
+          href="https://www.who.int/fr/news-room/fact-sheets/detail/ambient-(outdoor)-air-quality-and-health"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="block bg-white p-5 rounded-lg shadow text-bleu-fonce hover:bg-bleu-ciel transition-colors font-semibold"
+        >
+          Site de l’<strong>OMS</strong> sur la qualité de l’air
+          <svg class="inline w-5 h-5 ml-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M18 13v6a2 2 0 01-2 2H8a2 2 0 01-2-2v-6"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 9l-6 6m0-6l6 6"/></svg>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // Exemple simple pour changer le message et la couleur selon une valeur AQI simulée
+    const aqi = 120; // valeur simulée
+    const banner = document.getElementById('alertBanner');
+
+    if(aqi <= 50) {
+      // Pas d'alerte
+      banner.style.display = 'none';
+    } else if (aqi <= 100) {
+      banner.style.display = 'flex';
+      banner.style.backgroundColor = '#FBBF24'; // jaune
+      banner.innerHTML = `<svg class="w-6 h-6 text-white mr-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.29 3.86L1.82 18a1 1 0 00.86 1.5h18.64a1 1 0 00.86-1.5L13.71 3.86a1 1 0 00-1.72 0z"/></svg><span>Qualité de l’air modérée. Limitez les efforts physiques prolongés.</span>`;
+    } else if (aqi <= 150) {
+      banner.style.display = 'flex';
+      banner.style.backgroundColor = '#F97316'; // orange
+      banner.innerHTML = `<svg class="w-6 h-6 text-white mr-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.29 3.86L1.82 18a1 1 0 00.86 1.5h18.64a1 1 0 00.86-1.5L13.71 3.86a1 1 0 00-1.72 0z"/></svg><span>Qualité de l’air mauvaise. Évitez les activités physiques en extérieur.</span>`;
+    } else if (aqi <= 200) {
+      banner.style.display = 'flex';
+      banner.style.backgroundColor = '#EF4444'; // rouge
+      banner.innerHTML = `<svg class="w-6 h-6 text-white mr-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.29 3.86L1.82 18a1 1 0 00.86 1.5h18.64a1 1 0 00.86-1.5L13.71 3.86a1 1 0 00-1.72 0z"/></svg><span>Qualité de l’air très mauvaise. Restez à l’intérieur et protégez-vous.</span>`;
+    } else {
+      banner.style.display = 'flex';
+      banner.style.backgroundColor = '#7c2d12'; // brun foncé
+      banner.innerHTML = `<svg class="w-6 h-6 text-white mr-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.29 3.86L1.82 18a1 1 0 00.86 1.5h18.64a1 1 0 00.86-1.5L13.71 3.86a1 1 0 00-1.72 0z"/></svg><span>Qualité de l’air dangereuse. Évitez tout effort et consultez un médecin si besoin.</span>`;
+    }
+  </script>
+
+</body>
+</html>
